@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "http_contracts/08-environment.md",
+                "file": "http_contracts/02-users.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "08-environment"
+              "title": "02-users"
             }
           }
         ],
@@ -182,14 +182,17 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "6830a558564a872b",
+  "active": "7465cc0d81f960e7",
   "lastOpenFiles": [
+    "http_contracts/01-auth.md",
+    "http_contracts/02-users.md",
+    "http_contracts/00-overview.md",
+    "http_contracts/08-environment.md",
     "http_contracts/schemas/error.json",
     "http_contracts/schemas/user.json",
     "http_contracts/schemas/room.json",
     "http_contracts/schemas/message.json",
     "http_contracts/schemas/message.json.md",
-    "http_contracts/08-environment.md",
     "http_contracts/examples",
     "http_contracts/schemas",
     "http_contracts/07-websocket.md",
@@ -197,9 +200,6 @@
     "http_contracts/05-errors.md",
     "http_contracts/04-messages.md",
     "http_contracts/03-rooms.md",
-    "http_contracts/02-users.md",
-    "http_contracts/01-auth.md",
-    "http_contracts/00-overview.md",
     "http_contracts"
   ]
 }

@@ -1,8 +1,8 @@
 **Цель**: зафиксировать общие правила API: форматы, авторизацию, версии.
 
 ## Базовый URL
-- Prod: `https://api.chatroom.com`
-- Dev:  `https://api.dev.chatroom.com`
+- Prod: `https://api.chatroom.mushusoft.ru`
+- Dev:  `https://api.dev.chatroom.mushysoft.ru`
 
 ## Версионирование
 - Семантическое версионирование контрактов.

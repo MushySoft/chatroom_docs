@@ -1,23 +1,4 @@
 Публичные операции над текущим пользователем.
-
-## Текущий пользователь
-`GET /auth/me` (Bearer)
-
-**200 Response** 
-```json
-{ 
-	"user": { 
-		"id": "uuid", 
-		"email": "user@mail.com", 
-		"email_verified": true, 
-		"name": "Alex", 
-		"is_active": true, 
-		"created_at": "...", 
-		"updated_at": "..." 
-	} 
-}
-```
-
 ## Обновление профиля
 `PATCH /users/me (Bearer)`
 
@@ -33,13 +14,16 @@
 
 ```json
 { 
-	"user": {
+	"user": { 
 		"id": "uuid", 
 		"email": "user@mail.com", 
 		"email_verified": false, 
+		"username": "...",
+		"image": "...",
 		"is_active": true, 
+		"last_login_at": "...",
 		"created_at": "...", 
-		"updated_at": "..."
+		"updated_at": "..." 
 	} 
 }
 ```

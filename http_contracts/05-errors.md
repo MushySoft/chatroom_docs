@@ -6,34 +6,26 @@
 
 ```json
 {
-  "type": "https://api.example.com/problems/validation-error",
-  "title": "validation error",
   "status": 400,
   "code": "VALIDATION_FAILED",
   "detail": "one or more fields are invalid",
-  "instance": "/auth/register",
   "request_id": "1b2c3d4e-...-abcd",
   "fields": [
     { "field": "email", "message": "invalid email format", "code": "invalid_format" },
     { "field": "password", "message": "too short, min 8", "code": "too_short", "min": 8 }
   ],
   "hint": "fix invalid fields and retry",
-  "retryable": false
 }
 ```
 
 ### Поля
 
-- `type` — uri с типом проблемы , стабильно определяет класс ошибки
-- `title` — короткое человекочитаемое название
 - `status` — http статус
 - `code` — стабильный машинный код (см. раздел ниже)
 - `detail` — детальное описание ситуации
-- `instance` — путь запроса , где ошибка возникла
 - `request_id` — корреляционный id запроса (см. заголовки)
 - `fields[]` — список ошибок конкретных полей (только для 400)
 - `hint` — необязательная подсказка
-- `retryable` — можно ли безопасно повторить запрос без изменений
 
 ### Заголовки
 
@@ -116,8 +108,6 @@
 
 ```json
 {
-  "type": "https://api.example.com/problems/validation-error",
-  "title": "validation error",
   "status": 400,
   "code": "VALIDATION_FAILED",
   "detail": "email and password are invalid",
@@ -126,8 +116,7 @@
   "fields": [
     { "field": "email", "message": "invalid email format", "code": "invalid_format" },
     { "field": "password", "message": "too short, min 8", "code": "too_short", "min": 8 }
-  ],
-  "retryable": false
+  ]
 }
 ```
 
@@ -140,14 +129,10 @@ www-authenticate: Bearer realm="api", error="invalid_token", error_description="
 
 ```json
 {
-  "type": "https://api.example.com/problems/auth",
-  "title": "unauthorized",
   "status": 401,
   "code": "AUTH_UNAUTHORIZED",
   "detail": "bearer token expired",
-  "instance": "/user/me",
-  "request_id": "32d1-...",
-  "retryable": false
+  "request_id": "32d1-..."
 }
 ```
 
@@ -155,14 +140,10 @@ www-authenticate: Bearer realm="api", error="invalid_token", error_description="
 
 ```json
 {
-  "type": "https://api.example.com/problems/auth",
-  "title": "forbidden",
   "status": 403,
   "code": "AUTH_FORBIDDEN",
   "detail": "missing role admin",
-  "instance": "/admin/users",
-  "request_id": "e1f4-...",
-  "retryable": false
+  "request_id": "e1f4-..."
 }
 ```
 
@@ -170,14 +151,10 @@ www-authenticate: Bearer realm="api", error="invalid_token", error_description="
 
 ```json
 {
-  "type": "https://api.example.com/problems/resource",
-  "title": "not found",
   "status": 404,
   "code": "RESOURCE_NOT_FOUND",
   "detail": "item 123 not found",
-  "instance": "/items/123",
-  "request_id": "c7a8-...",
-  "retryable": false
+  "request_id": "c7a8-..."
 }
 ```
 
@@ -185,14 +162,10 @@ www-authenticate: Bearer realm="api", error="invalid_token", error_description="
 
 ```json
 {
-  "type": "https://api.example.com/problems/conflict",
-  "title": "conflict",
   "status": 409,
   "code": "CONFLICT",
   "detail": "email already taken",
-  "instance": "/auth/register",
-  "request_id": "9bd2-...",
-  "retryable": false
+  "request_id": "9bd2-..."
 }
 ```
 
@@ -208,14 +181,10 @@ x-rate-limit-reset: 1727012345
 
 ```json
 {
-  "type": "https://api.example.com/problems/rate-limit",
-  "title": "too many requests",
   "status": 429,
   "code": "RATE_LIMITED",
   "detail": "try again later",
-  "instance": "/items",
-  "request_id": "ab12-...",
-  "retryable": true
+  "request_id": "ab12-..."
 }
 ```
 
@@ -228,14 +197,10 @@ retry-after: Sun, 22 Sep 2025 14:00:00 GMT
 
 ```json
 {
-  "type": "https://api.example.com/problems/maintenance",
-  "title": "service unavailable",
   "status": 503,
   "code": "SERVICE_UNAVAILABLE",
   "detail": "maintenance in progress",
-  "instance": "/",
-  "request_id": "d1aa-...",
-  "retryable": true
+  "request_id": "d1aa-..."
 }
 ```
 
@@ -243,14 +208,10 @@ retry-after: Sun, 22 Sep 2025 14:00:00 GMT
 
 ```json
 {
-  "type": "https://api.example.com/problems/internal",
-  "title": "internal error",
   "status": 500,
   "code": "INTERNAL_ERROR",
   "detail": "unexpected error",
-  "instance": "/orders",
-  "request_id": "f00d-...",
-  "retryable": true
+  "request_id": "f00d-..."
 }
 ```
 
@@ -262,7 +223,6 @@ retry-after: Sun, 22 Sep 2025 14:00:00 GMT
 - детальные причины валидации давай через `fields[]`.
 - текстовые `message` в полях — для дебага. на клиенте лучше маппить по `code`.
 - в 401 добавляй `www-authenticate` с деталями.
-- для 429/503 добавляй `retry-after`.
 - никогда не раскрывай внутренние стеки в `detail`. логи — только на сервере.
 - коды и форма ответа стабильны между версиями api.
 
@@ -272,7 +232,6 @@ retry-after: Sun, 22 Sep 2025 14:00:00 GMT
 
 - логируй `request_id` вместе с url , методом и статусом.
 - показывай пользователю текст в зависимости от `code` , а не `detail`.
-- на `retryable == true` и статусах 429/503/500 делай экспоненциальный бэкофф , уважай `retry-after`.
 - при `AUTH_TOKEN_EXPIRED` пробуй рефреш один раз , потом логаут.
 - при `VALIDATION_FAILED` подсвечивай поля по `fields[].field` и локализуй по `fields[].code`.
 - не ретраить небезопасные действия без идемпотентности (см. ниже).
